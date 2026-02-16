@@ -13,15 +13,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws-movie")
-                .setAllowedOriginPatterns("*") // This allows ngrok and different tabs to connect
+                .setAllowedOriginPatterns("*")
                 .withSockJS();
     }
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-        // Messages starting with /app go to our @MessageMapping
         registry.setApplicationDestinationPrefixes("/app");
-        // Messages starting with /topic go back to the users
         registry.enableSimpleBroker("/topic");
     }
 }
